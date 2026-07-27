@@ -25,6 +25,7 @@
    - `<p class="pull">…</p>`
    - `<div class="metric-grid">…</div>`（內含 `.metric` / `.metric__k` / `.metric__v`）
    - `<div class="outro">…</div>`
+   - 連結請用 Markdown `[文字](url)`；**不要**寫 `<a href="https://…">https://…</a>`（會被自動連成巢狀空連結）
 6. `draft: true` 的檔不會出現在站上；預設正式稿用 `false`。
 7. **不要**為了單篇內容去改 `src/styles/global.css`、layout，或複製整頁 HTML。
 8. **不要**把 `docs/`、`AGENTS.md`、`templates/`、`README.md` 的維護教學寫進公開站內容。

@@ -66,7 +66,7 @@ draft: false
 
 若你在找安靜的繁中線上聖經，或想對照一個靜態站 + 薄 SPA 的讀經實作，歡迎試用。
 
-作品：<a href="https://bible.succ.work">https://bible.succ.work</a>  
+作品：[bible.succ.work](https://bible.succ.work)  
 意見回饋：feedback@bible.succ.work
 
 </div>

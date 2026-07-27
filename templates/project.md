@@ -76,7 +76,7 @@ draft: false
 
 收束全文。可放成品連結與意見回饋信箱。
 
-作品：<a href="https://example.com">https://example.com</a>  
+作品：[example.com](https://example.com)  
 意見回饋：feedback@example.com
 
 </div>
