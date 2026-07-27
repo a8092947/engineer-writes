@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const recentProjects = projects.slice(0, 3);
+const recentPosts = posts.slice(0, 3);
+---
+
+<BaseLayout title="寫程式的工程師" description="寫程式的工程師——匿名作品集與技術分享：實作紀錄、效能取捨與產品筆記。">
+  <header class="page-hero">
+    <h1 class="page-hero__brand">寫程式的工程師</h1>
+    <p class="page-hero__lead">個人作品集與技術分享。記錄做過的東西、踩過的坑，以及為什麼這樣做。</p>
+    <div class="page-hero__cta">
+      <a class="btn btn--primary" href="/projects/">瀏覽作品</a>
+      <a class="btn btn--ghost" href="/posts/">閱讀文章</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="section-head">
+      <h2>作品</h2>
+      <p>成品介紹與連結。每個作品可獨立網域，不綁定單一品牌站。</p>
+    </div>
+    {
+      recentProjects.length === 0 ? (
+        <p style="color: var(--muted)">內容準備中。</p>
+      ) : (
+        <ul class="entry-list">
+          {recentProjects.map((project) => (
+            <li>
+              <a href={`/projects/${project.id}/`}>
+                <span class="entry-list__title">{project.data.brand}</span>
+                <span class="entry-list__meta">
+                  {project.data.type} · {project.data.date.toISOString().slice(0, 10)}
+                </span>
+                <p class="entry-list__summary">{project.data.summary}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      projects.length > 3 && (
+        <p style="margin-top: 1rem">
+          <a class="back-link" href="/projects/">
+            全部作品 →
+          </a>
+        </p>
+      )
+    }
+
+    <div class="section-head">
+      <h2>文章</h2>
+      <p>技術筆記與心得。可獨立成篇，也可關聯某個作品。</p>
+    </div>
+    {
+      recentPosts.length === 0 ? (
+        <p style="color: var(--muted)">內容準備中。</p>
+      ) : (
+        <ul class="entry-list">
+          {recentPosts.map((post) => (
+            <li>
+              <a href={`/posts/${post.id}/`}>
+                <span class="entry-list__title">{post.data.title}</span>
+                <span class="entry-list__meta">{post.data.date.toISOString().slice(0, 10)}</span>
+                <p class="entry-list__summary">{post.data.summary}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      posts.length > 3 && (
+        <p style="margin-top: 1rem">
+          <a class="back-link" href="/posts/">
+            全部文章 →
+          </a>
+        </p>
+      )
+    }
+  </div>
+</BaseLayout>

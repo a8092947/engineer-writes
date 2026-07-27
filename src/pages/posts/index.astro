@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="文章" description="寫程式的工程師的技術分享與筆記。" currentPath="/posts/">
+  <header class="page-hero">
+    <h1 class="page-hero__brand">文章</h1>
+    <p class="page-hero__lead">技術筆記、效能、架構與產品取捨。</p>
+  </header>
+  <div class="wrap">
+    <ul class="entry-list">
+      {
+        posts.map((post) => (
+          <li>
+            <a href={`/posts/${post.id}/`}>
+              <span class="entry-list__title">{post.data.title}</span>
+              <span class="entry-list__meta">
+                {post.data.date.toISOString().slice(0, 10)}
+                {post.data.tags.length > 0 ? ` · ${post.data.tags.join(', ')}` : ''}
+              </span>
+              <p class="entry-list__summary">{post.data.summary}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

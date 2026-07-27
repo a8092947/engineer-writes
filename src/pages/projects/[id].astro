@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { brand, title, summary, type, tech, url, date } = project.data;
+---
+
+<BaseLayout title={`${title} · ${brand}`} description={summary} currentPath="/projects/">
+  <header class="case-hero">
+    <h1 class="case-hero__brand">{brand}</h1>
+    <p class="case-hero__lead">{summary}</p>
+    <div class="case-hero__cta">
+      {url && (
+        <a class="btn btn--primary" href={url} rel="noopener noreferrer">
+          開啟作品
+        </a>
+      )}
+      <a class="btn btn--ghost" href="#article">閱讀介紹</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="meta-row">
+      <span><strong>類型</strong> {type}</span>
+      <span><strong>技術</strong> {tech.join(' · ')}</span>
+      <span><strong>日期</strong> {date.toISOString().slice(0, 10)}</span>
+      {
+        url && (
+          <span>
+            <strong>成品</strong>{' '}
+            <a href={url} rel="noopener noreferrer">
+              {url.replace(/^https?:\/\//, '')}
+            </a>
+          </span>
+        )
+      }
+    </div>
+
+    <article id="article" class="prose">
+      <Content />
+    </article>
+
+    <a class="back-link" href="/projects/">← 全部作品</a>
+  </div>
+</BaseLayout>

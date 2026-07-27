@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, summary, date, tags, project } = post.data;
+---
+
+<BaseLayout title={title} description={summary} currentPath="/posts/">
+  <header class="page-hero">
+    <h1 class="page-hero__brand" style="max-width: 18ch">{title}</h1>
+    <p class="page-hero__lead">{summary}</p>
+  </header>
+
+  <div class="wrap">
+    <div class="meta-row">
+      <span><strong>日期</strong> {date.toISOString().slice(0, 10)}</span>
+      {tags.length > 0 && <span><strong>標籤</strong> {tags.join(', ')}</span>}
+      {
+        project && (
+          <span>
+            <strong>相關作品</strong>{' '}
+            <a href={`/projects/${project}/`}>{project}</a>
+          </span>
+        )
+      }
+    </div>
+
+    <article id="article" class="prose">
+      <Content />
+    </article>
+
+    <a class="back-link" href="/posts/">← 全部文章</a>
+  </div>
+</BaseLayout>

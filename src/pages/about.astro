@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="關於" description="關於寫程式的工程師。" currentPath="/about/">
+  <header class="page-hero">
+    <h1 class="page-hero__brand">關於</h1>
+    <p class="page-hero__lead">這裡放作品與技術筆記。不公開本名，讓成品與文字自己說話。</p>
+  </header>
+  <div class="wrap prose">
+    <section>
+      <h2>這個站在做什麼</h2>
+      <p>兩個區塊，更新頻率差不多：</p>
+      <ul>
+        <li><strong>作品</strong>：成品介紹與連結。</li>
+        <li><strong>文章</strong>：技術分享與筆記，可關聯某個作品。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>關於身分</h2>
+      <p>站名是「寫程式的工程師」；原始碼專案英文名為 <code>engineer-writes</code>。網域尚未固定；各作品可能使用不同網域（例如某個專案在 succ.work 底下），彼此不強制綁在一起。</p>
+      <p>聯絡請看各作品頁面提供的方式（例如該作的 feedback 信箱）。本站不另公開本名。</p>
+    </section>
+  </div>
+</BaseLayout>
