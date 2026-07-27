@@ -1,0 +1,30 @@
+# 寫程式的工程師
+
+> 匿名向的個人作品集與技術分享站（英文專案名：engineer-writes）。內容以繁體中文為主，不公開作者本名。
+
+本站分為兩類公開內容：
+- 作品介紹（較短）：成品說明、技術棧、連結
+- 技術分享：筆記與取捨；可透過 frontmatter `project` 關聯作品
+
+聯絡方式見各作品頁（例如該作自己的 feedback 信箱），本站不另公開本名。
+
+## 主要頁面
+
+- [首頁](https://engineer-writes.pages.dev/)：站名與最新作品／文章入口
+- [作品列表](https://engineer-writes.pages.dev/projects/)：所有公開作品
+- [文章列表](https://engineer-writes.pages.dev/posts/)：所有公開技術文
+- [關於](https://engineer-writes.pages.dev/about/)：站點定位與身分說明
+
+## 作品
+
+- [聖經好閱讀版](https://engineer-writes.pages.dev/projects/bible-good-reading/)：繁體中文線上讀經工具；成品 https://bible.succ.work
+
+## 技術分享
+
+- [拼手機 Lighthouse 100](https://engineer-writes.pages.dev/posts/bible-lighthouse-100/)：讀經站效能優化——LCP、CLS、Speed Index 的取捨與有害做法
+
+## Optional
+
+- [sitemap](https://engineer-writes.pages.dev/sitemap-index.xml)：全站可索引頁面
+- [robots.txt](https://engineer-writes.pages.dev/robots.txt)：爬蟲規則
+- [GitHub：engineer-writes](https://github.com/a8092947/engineer-writes)：原始碼（Astro + Markdown）
