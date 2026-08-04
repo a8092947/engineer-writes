@@ -19,7 +19,9 @@
   /* 系統字型：零網路下載，避免 CJK webfont 拖垮 LCP */
   --font-display: "Songti TC", "Songti SC", "STSong", "Hiragino Mincho ProN", "PMingLiU", "PingFang TC", Georgia, serif;
   --font-body: "PingFang TC", "Hiragino Sans CNS", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
-  --max: 52rem;
+  --list: 40rem;
+  --read: 60rem;
+  --max: var(--read);
   --pad: clamp(1.25rem, 4vw, 2.5rem);
   --nav-h: 3.75rem;
 }
@@ -146,9 +148,24 @@ code {
 
 /* —— Layout helpers —— */
 .wrap {
-  width: min(100% - 2 * var(--pad), calc(var(--max) + 8rem));
+  width: min(100% - 2 * var(--pad), calc(var(--read) + 4rem));
   margin: 0 auto;
   padding: 0 var(--pad) 4.5rem;
+}
+
+.wrap > .section-head,
+.wrap > .entry-list,
+.wrap > p {
+  max-width: var(--list);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wrap > .meta-row,
+.wrap > .back-link {
+  max-width: var(--read);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .page-shell {
@@ -328,14 +345,15 @@ code {
   max-width: 40rem;
 }
 
-/* —— Case / project hero —— */
+/* —— Case / project hero（與文章頁一樣置中） —— */
 .case-hero {
   position: relative;
   min-height: min(72svh, 36rem);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
   padding: calc(var(--pad) + 2rem) var(--pad) clamp(2.5rem, 8vh, 4rem);
   overflow: hidden;
   isolation: isolate;
@@ -354,30 +372,31 @@ code {
 .case-hero::after {
   content: "";
   position: absolute;
-  right: -8%;
-  bottom: -25%;
+  inset: auto auto -20% 50%;
   z-index: -1;
   width: min(22rem, 55vw);
   height: min(22rem, 55vw);
+  transform: translateX(-50%);
   border: 2px solid rgba(249, 115, 22, 0.4);
   border-radius: 50%;
   pointer-events: none;
 }
 
 .case-hero__brand {
-  margin: 0 0 1.15rem;
+  margin: 0 auto 1.15rem;
   font-family: var(--font-display);
   font-size: clamp(2.3rem, 6.8vw, 4rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: 0.02em;
   color: #fff7ed;
-  max-width: min(100%, 16ch);
+  max-width: var(--read);
+  text-wrap: balance;
 }
 
 .case-hero__lead {
-  margin: 0 0 1.75rem;
-  max-width: 32rem;
+  margin: 0 auto 1.75rem;
+  max-width: 36rem;
   font-size: clamp(1.05rem, 2.4vw, 1.2rem);
   line-height: 1.55;
   color: var(--hero-mist);
@@ -387,6 +406,7 @@ code {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
+  justify-content: center;
 }
 
 /* —— Article hero：長標題跟正文同寬、置中 —— */
@@ -409,7 +429,7 @@ code {
 
 .article-hero__title {
   margin: 0 auto 1rem;
-  max-width: var(--max);
+  max-width: var(--read);
   font-family: var(--font-display);
   font-size: clamp(1.65rem, 4.2vw, 2.35rem);
   font-weight: 700;
@@ -420,7 +440,7 @@ code {
 
 .article-hero__lead {
   margin: 0 auto;
-  max-width: 34rem;
+  max-width: 40rem;
   color: var(--ink-soft);
   font-size: 1.05rem;
   line-height: 1.55;
@@ -429,7 +449,7 @@ code {
 .article-hero .meta-row {
   justify-content: center;
   margin: 1.25rem auto 0;
-  max-width: var(--max);
+  max-width: var(--read);
   padding-bottom: 0;
   border-bottom: none;
 }
@@ -451,12 +471,12 @@ code {
 }
 
 .prose {
-  max-width: var(--max);
+  max-width: var(--read);
   margin-inline: auto;
 }
 
 .prose section {
-  max-width: var(--max);
+  max-width: var(--read);
   margin: 3.25rem 0 0;
 }
 
@@ -586,7 +606,7 @@ code {
   margin-top: 3.5rem;
   padding: 2rem 0 0;
   border-top: 2px solid var(--navy);
-  max-width: var(--max);
+  max-width: var(--read);
 }
 
 .outro p {
