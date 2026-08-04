@@ -16,12 +16,10 @@ const { title, summary, date, tags, project } = post.data;
 ---
 
 <BaseLayout title={title} description={summary} currentPath="/posts/">
-  <header class="page-hero">
-    <h1 class="page-hero__brand" style="max-width: 18ch">{title}</h1>
-    <p class="page-hero__lead">{summary}</p>
-  </header>
-
-  <div class="wrap">
+  <header class="article-hero">
+    <p class="article-hero__kicker">技術分享</p>
+    <h1 class="article-hero__title">{title}</h1>
+    <p class="article-hero__lead">{summary}</p>
     <div class="meta-row">
       <span><strong>日期</strong> {date.toISOString().slice(0, 10)}</span>
       {tags.length > 0 && <span><strong>標籤</strong> {tags.join(', ')}</span>}
@@ -34,7 +32,9 @@ const { title, summary, date, tags, project } = post.data;
         )
       }
     </div>
+  </header>
 
+  <div class="wrap">
     <article id="article" class="prose">
       <Content />
     </article>
