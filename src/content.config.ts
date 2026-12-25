@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { TOPIC_SLUGS } from './lib/topics';
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './content/projects' }),
@@ -23,6 +24,10 @@ const posts = defineCollection({
     title: z.string(),
     summary: z.string(),
     date: z.coerce.date(),
+    topics: z
+      .array(z.enum(TOPIC_SLUGS))
+      .default([])
+      .transform((items) => [...new Set(items)]),
     tags: z.array(z.string()).default([]),
     project: z.string().optional(),
     draft: z.boolean().default(false),

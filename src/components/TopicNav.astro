@@ -1,0 +1,37 @@
+---
+import { TOPIC_LIST, type TopicSlug } from '../lib/topics';
+
+interface Props {
+  activeTopic?: TopicSlug;
+  counts: Record<TopicSlug, number>;
+  totalCount: number;
+}
+
+const { activeTopic, counts, totalCount } = Astro.props;
+---
+
+<nav class="topic-nav" aria-label="文章主題">
+  <a
+    class="topic-nav__item"
+    href="/posts/"
+    aria-label={`全部文章（${totalCount} 篇）`}
+    aria-current={!activeTopic ? 'page' : undefined}
+  >
+    全部 <span class="topic-nav__count" aria-hidden="true">{totalCount}</span>
+  </a>
+  {
+    TOPIC_LIST.map((topic) => (
+      <a
+        class="topic-nav__item"
+        href={`/posts/topic/${topic.slug}/`}
+        aria-label={`${topic.label}（${counts[topic.slug]} 篇）`}
+        aria-current={activeTopic === topic.slug ? 'page' : undefined}
+      >
+        {topic.label}{' '}
+        <span class="topic-nav__count" aria-hidden="true">
+          {counts[topic.slug]}
+        </span>
+      </a>
+    ))
+  }
+</nav>

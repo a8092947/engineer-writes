@@ -2,6 +2,8 @@
 title: 拼手機 Lighthouse 100：LCP、CLS 與 Speed Index 怎麼互相拉扯
 summary: 讀經站衝手機實驗室分數時實際踩過的坑：哪些改動有效、哪些反而更糟，最後怎麼收斂。
 date: 2026-07-27
+topics:
+  - engineering
 tags:
   - 效能
   - lighthouse

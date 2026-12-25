@@ -1,13 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { sortPostsByDateDesc } from '../lib/topics';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 
-const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+const posts = sortPostsByDateDesc(
+  await getCollection('posts', ({ data }) => !data.draft),
 );
 
 const recentProjects = projects.slice(0, 3);
@@ -66,17 +68,7 @@ const recentPosts = posts.slice(0, 3);
       recentPosts.length === 0 ? (
         <p style="color: var(--muted)">內容準備中。</p>
       ) : (
-        <ul class="entry-list">
-          {recentPosts.map((post) => (
-            <li>
-              <a href={`/posts/${post.id}/`}>
-                <span class="entry-list__title">{post.data.title}</span>
-                <span class="entry-list__meta">{post.data.date.toISOString().slice(0, 10)}</span>
-                <p class="entry-list__summary">{post.data.summary}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <PostList posts={recentPosts} />
       )
     }
     {

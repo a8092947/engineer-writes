@@ -3,6 +3,9 @@
 title: 文章標題
 summary: 一兩句摘要（列表與 hero 副標；勿超過約 80 字）
 date: YYYY-MM-DD
+# 固定主題（多選）：engineering（工程實戰）| ai（AI 協作）| trading（交易思維）| work（工作與價值）| notes（思考隨筆）
+topics:
+  - engineering
 tags:
   - 小寫英文或簡短中文標籤
 # 選填：對應 content/projects/ 的檔名（不含 .md）

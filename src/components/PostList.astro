@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { TOPICS } from '../lib/topics';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+  emptyText?: string;
+}
+
+const { posts, emptyText = '目前還沒有文章。' } = Astro.props;
+const normalizeLabel = (value: string) => value.replace(/\s+/g, '').toLowerCase();
+---
+
+{
+  posts.length === 0 ? (
+    <p style="color: var(--muted)">{emptyText}</p>
+  ) : (
+    <ul class="entry-list">
+      {posts.map((post) => {
+        const topicLabels = post.data.topics.map((slug) => TOPICS[slug].label);
+        const normalizedTopics = new Set(topicLabels.map(normalizeLabel));
+        const extraTags = post.data.tags.filter(
+          (tag) => !normalizedTopics.has(normalizeLabel(tag)),
+        );
+        return (
+          <li>
+            <a href={`/posts/${post.id}/`}>
+              <span class="entry-list__title">{post.data.title}</span>
+              <span class="entry-list__meta">
+                <span>{post.data.date.toISOString().slice(0, 10)}</span>
+                {topicLabels.length > 0 && (
+                  <span class="entry-list__topics">
+                    {topicLabels.map((label) => (
+                      <span class="topic-chip">{label}</span>
+                    ))}
+                  </span>
+                )}
+                {extraTags.length > 0 && <span>{extraTags.join(', ')}</span>}
+              </span>
+              <p class="entry-list__summary">{post.data.summary}</p>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  )
+}

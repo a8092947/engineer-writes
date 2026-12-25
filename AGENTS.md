@@ -42,7 +42,7 @@
 選填：`url`, `tags`, `draft`
 
 文章（`posts`）必填：`title`, `summary`, `date`  
-選填：`tags`, `project`（作品 slug）, `draft`
+選填：`topics`（固定多選：`engineering`／`ai`／`trading`／`work`／`notes`）, `tags`, `project`（作品 slug）, `draft`
 
 ## Development
 

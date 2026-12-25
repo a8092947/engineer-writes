@@ -2,6 +2,9 @@
 title: 改了幾行卻被挑出十個問題：當 AI Code Review 遇上「失去脈絡」的歷史包袱
 summary: 一個小小的 PR 卻被 AI 抓出高達 10 個修正建議？本文記錄一次透過逆向追蹤找出「去脈絡化」根因的經歷，並反思當 AI 大幅加速控制週期時，工程師如何避免審查疲勞，守住軟體架構的本質。
 date: 2026-12-19
+topics:
+  - engineering
+  - ai
 tags:
   - AI
   - Code Review

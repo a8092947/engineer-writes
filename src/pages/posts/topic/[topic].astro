@@ -1,0 +1,53 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TopicNav from '../../../components/TopicNav.astro';
+import PostList from '../../../components/PostList.astro';
+import {
+  TOPIC_LIST,
+  countPostsByTopic,
+  sortPostsByDateDesc,
+  type TopicMeta,
+} from '../../../lib/topics';
+
+export async function getStaticPaths() {
+  const allPosts = sortPostsByDateDesc(
+    await getCollection('posts', ({ data }) => !data.draft),
+  );
+  const counts = countPostsByTopic(allPosts);
+
+  return TOPIC_LIST.map((topic) => ({
+    params: { topic: topic.slug },
+    props: {
+      topic,
+      posts: allPosts.filter((post) => post.data.topics.includes(topic.slug)),
+      counts,
+      totalCount: allPosts.length,
+    },
+  }));
+}
+
+interface Props {
+  topic: TopicMeta;
+  posts: CollectionEntry<'posts'>[];
+  counts: ReturnType<typeof countPostsByTopic>;
+  totalCount: number;
+}
+
+const { topic, posts, counts, totalCount } = Astro.props;
+---
+
+<BaseLayout
+  title={`${topic.label}｜文章`}
+  description={`寫程式的工程師｜${topic.label}：${topic.description}`}
+  currentPath="/posts/"
+>
+  <header class="page-hero">
+    <h1 class="page-hero__brand">{topic.label}</h1>
+    <p class="page-hero__lead">{topic.description}</p>
+  </header>
+  <div class="wrap">
+    <TopicNav activeTopic={topic.slug} counts={counts} totalCount={totalCount} />
+    <PostList posts={posts} emptyText="這個主題目前還沒有文章。" />
+  </div>
+</BaseLayout>
